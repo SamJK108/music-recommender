@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Music Recommender</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="background-gradient">
+        <div class="floating-gradient-1"></div>
+        <div class="floating-gradient-2"></div>
+        <div class="floating-gradient-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="glass-card">
+            <header class="header">
+                <h1 class="title">
+                    <i class="fas fa-headphones"></i>
+                    Study Music Recommender
+                </h1>
+                <p class="subtitle">Find your perfect study vibe</p>
+            </header>
+
+            <main class="main-content">
+                <section class="input-section">
+                    <div class="input-group">
+                        <label for="song-input" class="input-label">
+                            <i class="fas fa-music"></i>
+                            Enter song titles (comma separated)
+                        </label>
+                        <textarea 
+                            id="song-input" 
+                            class="song-input" 
+                            placeholder="e.g. Blinding Lights, Pasoori, Tere Naina"
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                    <div class="mood-selection">
+                        <label class="mood-label">Choose your study mood:</label>
+                        <div class="mood-buttons">
+                            <button class="mood-btn" data-mood="focus">
+                                <i class="fas fa-book"></i>
+                                Focus
+                            </button>
+                            <button class="mood-btn" data-mood="relax">
+                                <i class="fas fa-spa"></i>
+                                Relax
+                            </button>
+                            <button class="mood-btn" data-mood="energetic">
+                                <i class="fas fa-bolt"></i>
+                                Energetic
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="study-type">
+                        <label class="study-label">Study type (optional):</label>
+                        <div class="study-buttons">
+                            <button class="study-btn" data-study="reading">
+                                <i class="fas fa-book-open"></i>
+                                Reading
+                            </button>
+                            <button class="study-btn" data-study="coding">
+                                <i class="fas fa-code"></i>
+                                Coding
+                            </button>
+                            <button class="study-btn" data-study="revision">
+                                <i class="fas fa-redo"></i>
+                                Revision
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="generate-btn" class="generate-btn">
+                        <span class="btn-text">Generate Playlist</span>
+                        <div class="ripple"></div>
+                    </button>
+                </section>
+
+                <section class="loading-section" id="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Analyzing your vibe...</p>
+                </section>
+
+                <section class="results-section" id="results" style="display: none;">
+                    <h2 class="results-title">
+                        <i class="fas fa-magic"></i>
+                        Your Recommended Playlist
+                    </h2>
+                    <div class="playlist-grid" id="playlist-grid">
+                        <!-- Song cards will be dynamically inserted here -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
